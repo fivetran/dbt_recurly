@@ -43,7 +43,7 @@ with spine as (
         {% set last_date = current_date_raw|string %}
     {% endif %}
 
-    {% if target.type in ('postgres', 'duckdb') %}
+    {% if target.type in ('postgres', 'duckdb', 'lakecompute') %}
         {% set last_date_adjust = "cast('" ~ last_date[0:10] ~ "' as date)" %}
 
     {% else %}
