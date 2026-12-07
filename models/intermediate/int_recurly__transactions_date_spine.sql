@@ -12,7 +12,7 @@ with spine as (
         {% set first_date = first_date_raw|string %}
     {% endif %}
 
-        {% if target.type in ('postgres', 'duckdb') %}
+        {% if target.type in ('postgres', 'duckdb', 'lakecompute') %}
             {% set first_date_adjust = "cast('" ~ first_date[0:10] ~ "' as date)" %}
 
         {% else %}
