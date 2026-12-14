@@ -1,0 +1,32 @@
+version: 1.8.0
+pr_number: 61
+is_breaking: true
+schema_data_changes:
+  entries:
+  - models:
+    - '[`recurly__balance_transactions`](https://fivetran.github.io/dbt_recurly/#!/model/model.recurly.recurly__balance_transactions)'
+    change_type: Changed model grain
+    is_breaking: true
+    old: One row per line item per transaction on the invoice. A line item on an
+      invoice with more than one transaction, such as a voided attempt followed by
+      a successful one, appeared once per transaction.
+    new: One row per line item.
+    notes: The `transaction_*` columns now describe one transaction per invoice, the
+      most recent successful one, or the most recent one if none succeeded. The uniqueness
+      test on this model is now on `source_relation` and `balance_transaction_id`.
+  - models:
+    - '[`recurly__account_overview`](https://fivetran.github.io/dbt_recurly/#!/model/model.recurly.recurly__account_overview)'
+    - '[`recurly__account_daily_overview`](https://fivetran.github.io/dbt_recurly/#!/model/model.recurly.recurly__account_daily_overview)'
+    - '[`recurly__monthly_recurring_revenue`](https://fivetran.github.io/dbt_recurly/#!/model/model.recurly.recurly__monthly_recurring_revenue)'
+    change_type: Changed fields
+    old: Balance, charge, credit, discount and tax amounts and counts, and MRR, counted
+      a line item once per transaction on its invoice.
+    new: Each line item counts once.
+    notes: Transaction counts and the first and most recent transaction dates still
+      include every transaction on the account's invoices.
+contributors:
+- name: Bishop Kammeraad
+  github_handle: porkedchop
+  contribution: Reported the issue and proposed the first fix.
+  pr_number: 51
+date: '2026-12-14'
