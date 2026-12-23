@@ -55,16 +55,16 @@ mrr_type_enhanced as (
 
     select 
         *,
-        case when current_month_mrr > previous_month_mrr then 'expansion'
-            when current_month_mrr < previous_month_mrr then 'contraction'
-            when current_month_mrr = previous_month_mrr then 'unchanged'
-            when previous_month_mrr is null then 'new'
+        case when previous_month_mrr is null then 'new'
             when (current_month_mrr = 0.0 or current_month_mrr is null)
                 and (previous_month_mrr != 0.0)
                 then 'churned'
             when (previous_month_mrr = 0.0 and current_month_mrr > 0.0 
                 and account_month_number >= 3) 
                 then 'reactivation'
+            when current_month_mrr > previous_month_mrr then 'expansion'
+            when current_month_mrr < previous_month_mrr then 'contraction'
+            when current_month_mrr = previous_month_mrr then 'unchanged'
             end as mrr_type
     from current_vs_previous_mrr
 ),
